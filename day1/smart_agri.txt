@@ -1,0 +1,47 @@
+mysql> CREATE DATABASE SmartAgriculture;
+Query OK, 1 row affected (0.02 sec)
+
+
+mysql> CREATE TABLE SensorData(
+    -> SensorID INT PRIMARY KEY,
+    -> MoistureLevel FLOAT,
+    -> ReadingTime DATETIME
+    -> );
+Query OK, 0 rows affected (1.41 sec)
+
+mysql>  INSERT INTO SensorData VALUES
+    ->  (1,25.5,'2026-12-30 09:00:00'),
+    -> (2,45.5,'2026-12-30 09:10:00'),
+    -> (3,20.5,'2026-12-30 09:20:00'),
+    -> (4,60.5,'2026-12-30 09:30:00');
+Query OK, 4 rows affected (0.04 sec)
+Records: 4  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM SensorData;
++----------+---------------+---------------------+
+| SensorID | MoistureLevel | ReadingTime         |
++----------+---------------+---------------------+
+|        1 |          25.5 | 2026-12-30 09:00:00 |
+|        2 |          45.5 | 2026-12-30 09:10:00 |
+|        3 |          20.5 | 2026-12-30 09:20:00 |
+|        4 |          60.5 | 2026-12-30 09:30:00 |
++----------+---------------+---------------------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT * FROM SensorData
+    -> WHERE MoistureLevel<30;
++----------+---------------+---------------------+
+| SensorID | MoistureLevel | ReadingTime         |
++----------+---------------+---------------------+
+|        1 |          25.5 | 2026-12-30 09:00:00 |
+|        3 |          20.5 | 2026-12-30 09:20:00 |
++----------+---------------+---------------------+
+2 rows in set (0.00 sec)
+
+mysql> SHOW VARIABLES LIKE'port';
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| port          | 3307  |
++---------------+-------+
+1 row in set (0.03 sec)
